@@ -190,7 +190,8 @@ export function decideAskResponse(meetingData, question, avatarProfile) {
     if (
       q.toLowerCase().includes('update') ||
       q.toLowerCase().includes('status') ||
-      q.toLowerCase().includes('progress')
+      q.toLowerCase().includes('progress') ||
+      q.toLowerCase().includes('finish')
     ) {
       return { speak: true, answer: exact, reason: 'must_say_exact' }
     }
@@ -215,11 +216,15 @@ export function decideAskResponse(meetingData, question, avatarProfile) {
     }
   }
 
-  if (meetingData?.update?.trim() && briefCoversQuestion(meetingData, q)) {
-    return {
-      speak: true,
-      answer: meetingData.update.trim(),
-      reason: 'brief_update',
+  if (meetingData?.update?.trim()) {
+    const asksAboutWork =
+      /\b(finish|finished|done|completed|update|progress|status|week|dashboard)\b/i.test(q)
+    if (asksAboutWork || briefCoversQuestion(meetingData, q)) {
+      return {
+        speak: true,
+        answer: meetingData.update.trim(),
+        reason: 'brief_update',
+      }
     }
   }
 
