@@ -1,6 +1,8 @@
 .app {
+  position: relative;
+  z-index: 1;
   min-height: 100svh;
-  background: var(--bg);
+  background: transparent;
 }
 
 .screen-wrapper {
@@ -47,16 +49,11 @@
   border-radius: 0.5rem;
   cursor: pointer;
   border: none;
-  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary {
   background: var(--accent-purple);
   color: var(--text-primary);
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
 }
 
 .btn-ghost {
