@@ -1,0 +1,199 @@
+/* ── Transparent screen shells (ambient shows through) ── */
+.avatar-setup,
+.dashboard,
+.meeting-setup,
+.meeting-room,
+.meeting-summary {
+  background: transparent;
+}
+
+/* ── Ambient layers (blobs on #root in index.css) ── */
+
+/* ── Frosted nav / top bars ── */
+.avatar-setup__header,
+.dashboard__nav,
+.meeting-setup__header,
+.meeting-room__header,
+.meeting-summary__header {
+  position: relative;
+  z-index: 2;
+  background: rgba(8, 8, 16, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.meeting-summary__header {
+  width: 100%;
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 0.25rem;
+  border-radius: 0;
+}
+
+/* ── 1280px laptop layout ── */
+.screen-wrapper {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dashboard__body,
+.meeting-room__main,
+.meeting-room__input-bar {
+  max-width: min(1200px, 100%);
+}
+
+.avatar-setup__main {
+  max-width: min(52rem, calc(100% - 2rem));
+}
+
+.meeting-setup__header {
+  max-width: none;
+  width: 100%;
+}
+
+.meeting-setup__form {
+  max-width: min(40rem, calc(100% - 2rem));
+}
+
+.meeting-summary {
+  max-width: min(44rem, calc(100% - 2rem));
+}
+
+/* ── Card hover: brighter border ── */
+.avatar-setup__face-card,
+.avatar-setup__voice-card,
+.dashboard__profile-card,
+.dashboard__meeting-card,
+.meeting-setup__card,
+.meeting-summary__stat-card,
+.meeting-room__avatar-card,
+.meeting-room__captions-feed,
+.meeting-room__transcript {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+.avatar-setup__face-card:hover,
+.avatar-setup__voice-card:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+}
+
+.dashboard__profile-card:hover,
+.dashboard__meeting-card:hover,
+.meeting-setup__card:hover,
+.meeting-summary__stat-card:hover,
+.meeting-room__avatar-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ── Input focus: purple glow ── */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-purple) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3) !important;
+}
+
+.meeting-setup__meet-wrap:focus-within {
+  border-color: var(--accent-purple) !important;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3) !important;
+}
+
+.meeting-setup__input--meet:focus {
+  box-shadow: none !important;
+}
+
+/* ── Buttons: hover scale + transitions ── */
+button {
+  font-family: var(--font-heading);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+button:not(:disabled):hover {
+  transform: scale(1.02);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* Purple filled buttons: glow on hover */
+.avatar-setup__save,
+.dashboard__start-btn,
+.meeting-setup__activate,
+.meeting-room__send-btn,
+.meeting-summary__download,
+.btn-primary {
+  background: var(--accent-purple);
+}
+
+.avatar-setup__save:not(:disabled):hover,
+.dashboard__start-btn:hover,
+.meeting-setup__activate:hover,
+.meeting-room__send-btn:hover,
+.meeting-summary__download:hover,
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+  opacity: 1;
+}
+
+/* Ghost / secondary — no purple glow */
+.dashboard__edit-btn:hover,
+.meeting-setup__back:hover,
+.meeting-summary__new:hover,
+.meeting-summary__toggle:hover,
+.btn-ghost:hover,
+.meeting-room__end-btn:hover,
+.meeting-room__mic-btn:hover {
+  box-shadow: none;
+}
+
+/* Cards that use translateY on hover — keep lift without fighting scale on inner buttons */
+/* Selection / list cards: lift instead of scale */
+.avatar-setup__face-card:not(:disabled):hover,
+.avatar-setup__voice-card:not(:disabled):hover,
+.dashboard__meeting-card:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.dashboard__meeting-card:hover .dashboard__arrow {
+  transform: translateX(2px);
+}
+
+/* ── DM Mono: numbers & timestamps ── */
+.meeting-room__timer,
+.meeting-room__bubble-time,
+.meeting-room__live-text,
+.dashboard__meeting-date,
+.meeting-setup__char-count,
+.meeting-setup__input--datetime,
+.meeting-summary__stat-value,
+.meeting-summary__message-time,
+[data-mono='true'] {
+  font-family: var(--font-mono);
+}
+
+/* ── Syne: labels & section titles ── */
+.meeting-setup__label,
+.meeting-setup__card-title,
+.dashboard__history-title,
+.meeting-room__section-title,
+.meeting-summary__stat-label,
+.meeting-room__status-pill,
+.meeting-room__bot-label,
+.dashboard__badge,
+.dashboard__pill {
+  font-family: var(--font-heading);
+}

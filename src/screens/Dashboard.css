@@ -1,0 +1,319 @@
+.dashboard {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+}
+
+.dashboard__logo {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #7c3aed;
+  letter-spacing: -0.02em;
+}
+
+.dashboard__status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard__status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #22d07a;
+  box-shadow: 0 0 0 0 rgba(34, 208, 122, 0.6);
+  animation: dashboard-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dashboard-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 208, 122, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 208, 122, 0);
+  }
+}
+
+.dashboard__status-text {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #22d07a;
+}
+
+.dashboard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 2.5rem) 2.5rem;
+}
+
+.dashboard__columns {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .dashboard__columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Profile card */
+.dashboard__profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  background: #0e0e1a;
+  border: 1px solid rgba(124, 58, 237, 0.45);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.dashboard__avatar-ring {
+  padding: 4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  box-shadow: 0 0 32px rgba(124, 58, 237, 0.35);
+}
+
+.dashboard__avatar-circle,
+.dashboard__avatar-photo {
+  display: block;
+  width: 5.5rem;
+  height: 5.5rem;
+  border-radius: 50%;
+}
+
+.dashboard__avatar-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #7c3aed;
+}
+
+.dashboard__avatar-photo {
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.dashboard__user-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.dashboard__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.dashboard__badge {
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #22d07a;
+  background: rgba(34, 208, 122, 0.12);
+  border: 1px solid rgba(34, 208, 122, 0.35);
+  border-radius: 999px;
+}
+
+.dashboard__since {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.dashboard__edit-btn {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.dashboard__edit-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Meeting history */
+.dashboard__history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.dashboard__history-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dashboard__meeting-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard__meeting-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.1rem 1.25rem;
+  text-align: left;
+  background: #0e0e1a;
+  border: 1px solid rgba(107, 107, 136, 0.2);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.dashboard__meeting-card:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(14, 14, 26, 0.9);
+  transform: translateX(4px);
+}
+
+.dashboard__meeting-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.dashboard__meeting-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard__meeting-date {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.dashboard__meeting-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.dashboard__pill {
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dashboard__pill--attended {
+  color: #22d07a;
+  background: rgba(34, 208, 122, 0.12);
+  border: 1px solid rgba(34, 208, 122, 0.35);
+}
+
+.dashboard__pill--upcoming {
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.4);
+}
+
+.dashboard__arrow {
+  font-size: 1rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.dashboard__meeting-card:hover .dashboard__arrow {
+  color: var(--text-primary);
+  transform: translateX(2px);
+}
+
+/* Footer CTA */
+.dashboard__footer {
+  width: 100%;
+}
+
+.dashboard__start-btn {
+  width: 100%;
+  padding: 1.1rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: #7c3aed;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
